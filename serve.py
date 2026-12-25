@@ -880,6 +880,9 @@ def html_page(force=False):
  footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:16px;row-gap:10px;color:var(--muted);font-size:1.06rem;font-weight:650}
  footer .foot-info{justify-self:end;grid-column:3}
  footer .foot-main{display:inline-flex;gap:10px 16px;align-items:center;justify-content:center;justify-self:center;grid-column:2}
+ footer .disclaimer{grid-column:1/-1;text-align:center;font-size:.72rem;font-weight:600;color:var(--muted);margin:0;line-height:1.35}
+ footer .disclaimer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+ footer .disclaimer a:active{text-decoration:underline}
  footer a,footer button{color:var(--blue);font-weight:800;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:1rem;cursor:pointer}
  footer a:active{text-decoration:underline}
  footer .warn{color:#8d1a13;font-weight:700}
@@ -912,6 +915,7 @@ button.close-info{background:var(--card);border:1px solid var(--line);border-rad
         + stale
         + '<a href="tel:012">📞 012</a></span>'
         + '<button type="button" class="foot-info" id="info-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="info-panel" onclick="openInfo()">ℹ Info</button>'
+        + '<p class="disclaimer">Pàgina informativa, no oficial. Fet per <a href="https://github.com/hrodres/port-de-la-bonaigua" target="_blank" rel="noopener">hrodres</a></p>'
         + '</footer>' + info_html + '</main>'
         '<script>'
         'function openInfo(){var p=document.getElementById(\'info-panel\');if(!p)return;p.hidden=false;document.getElementById(\'info-btn\').setAttribute(\'aria-expanded\',\'true\');var c=document.getElementById(\'info-close\');if(c)c.focus();}'
