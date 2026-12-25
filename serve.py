@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-bonaigua-web — estat del Port de la Bonaigua (C-28), ruta Sort <-> Vielha.
+bonaigua-web — estat del Port de la Bonaigua (C-28).
 
 Mostra les fonts oficials separades, cadascuna amb la seva hora; no les
 fusiona en un únic semàfor quan es contradiuen:
@@ -556,7 +556,7 @@ def horari(now=None):
 def build_payload(force=False):
     st = current(force=force)
     d = dict(st.get("data") or {})
-    d["ruta"] = "Sort ⇄ Vielha · Port de la Bonaigua (C-28)"
+    d["ruta"] = "Port de la Bonaigua (C-28)"
     d["meteo"] = weather()
     d["meteocat"] = meteocat_data()
     d["govern"] = gov_notes()
@@ -709,7 +709,7 @@ def html_page(force=False):
         inc0 = other_inc
     elif planned_inc is not None and h.get("fase") == "aturada_nadal":
         word, sub, cls = (
-            "OBERT", "Sí: es pot passar de Sort a Vielha per la Bonaigua", "ok")
+            "OBERT", "Sí: es pot passar per la Bonaigua", "ok")
         creat_curta = str(planned_inc.get("desde") or "")[:5]
         avis_txt = ("Avís programat del %s · encara publicat" % creat_curta) if len(creat_curta) == 5 else "Avís programat · encara publicat"
         detail_rows = [

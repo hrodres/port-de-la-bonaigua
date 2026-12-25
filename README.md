@@ -1,4 +1,4 @@
-# Port de la Bonaigua (C-28) — Sort ⇄ Vielha
+# Port de la Bonaigua (C-28)
 
 ![Estado del Port de la Bonaigua en móvil](docs/screenshot-mobile.jpg)
 
