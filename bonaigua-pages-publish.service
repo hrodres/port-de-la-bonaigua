@@ -1,0 +1,19 @@
+[Unit]
+Description=Publicar snapshot de la Bonaigua en GitHub Pages (gh-pages)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/bonaigua-web
+ExecStart=/usr/bin/python3 /opt/bonaigua-web/publish_pages_snapshot.py
+Environment=BONAIGUA_URL=http://127.0.0.1:8100/?f=1
+Environment=BONAIGUA_PAGES_WORK=/tmp/bonaigua-pages-work
+Environment=GIT_AUTHOR_NAME=Héctor
+Environment=GIT_AUTHOR_EMAIL=hrodres@users.noreply.github.com
+Environment=GIT_COMMITTER_NAME=Héctor
+Environment=GIT_COMMITTER_EMAIL=hrodres@users.noreply.github.com
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

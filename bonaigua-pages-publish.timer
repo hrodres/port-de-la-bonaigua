@@ -1,0 +1,10 @@
+[Unit]
+Description=Snapshot de la Bonaigua a GitHub Pages cada 5 minutos
+
+[Timer]
+OnCalendar=*:0/5
+Persistent=true
+Unit=bonaigua-pages-publish.service
+
+[Install]
+WantedBy=timers.target
