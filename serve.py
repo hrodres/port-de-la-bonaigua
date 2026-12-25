@@ -62,7 +62,7 @@ TIMEOUT = 15
 UA = "Mozilla/5.0 (bonaigua-web; OpenClaw)"
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "assets")
-CACHE_FILE = os.path.join(HERE, "last_good.json")
+CACHE_FILE = os.environ.get("BONAIGUA_CACHE_FILE", os.path.join(HERE, "last_good.json"))
 
 # Webcams oficials de Baqueira Beret al sector de Bonaigua (S3, actualització ~15 min).
 # El SCT no publica cap càmera viària sobre la C-28 a la Bonaigua.
@@ -127,16 +127,42 @@ def _now_iso():
     return datetime.now(TZ).isoformat(timespec="seconds")
 
 
-def _fetch(url, headers=None, raw=False):
+def _fetch_once(url, headers=None):
     h = {"User-Agent": UA, "Accept": "application/json"}
     if headers:
         h.update(headers)
     req = urllib.request.Request(url, headers=h)
     with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-        data = r.read()
-        if raw:
-            return data.decode("utf-8", "replace")
-        return json.loads(data.decode("utf-8", "replace"))
+        chunks = []
+        while True:
+            chunk = r.read(65536)
+            if not chunk:
+                break
+            chunks.append(chunk)
+        data = b"".join(chunks)
+        expected = r.headers.get("Content-Length")
+        if expected is not None:
+            try:
+                if len(data) != int(expected):
+                    raise IOError("truncated body: %d/%s bytes" % (len(data), expected))
+            except ValueError:
+                pass
+        return data
+
+
+def _fetch(url, headers=None, raw=False, attempts=3):
+    last_exc = None
+    for attempt in range(attempts):
+        try:
+            data = _fetch_once(url, headers=headers)
+            text = data.decode("utf-8", "replace")
+            return text if raw else json.loads(text)
+        except Exception as e:  # noqa: BLE001
+            last_exc = e
+            if attempt + 1 >= attempts:
+                raise
+            time.sleep(0.6 * (attempt + 1))
+    raise last_exc
 
 
 # ---------------------------------------------------------------- dades SCT

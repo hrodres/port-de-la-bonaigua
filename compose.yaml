@@ -5,11 +5,14 @@ services:
     restart: unless-stopped
     ports:
       - "8100:8100"
+    volumes:
+      - ./data:/app/data
     environment:
       PORT: "8100"
       BIND: "0.0.0.0"
       BONAIGUA_TZ: "Europe/Madrid"
       PYTHONUNBUFFERED: "1"
+      BONAIGUA_CACHE_FILE: "/app/data/last_good.json"
     healthcheck:
       test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/healthz', timeout=5)"]
       interval: 30s
