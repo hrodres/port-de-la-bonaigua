@@ -1,0 +1,8 @@
+.git
+__pycache__/
+*.py[cod]
+last_good.json
+*.bak
+preview-*
+docs/
+*.tar.gz
