@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+last_good.json
+*.bak
+preview-*
+*.tar.gz
+.DS_Store
