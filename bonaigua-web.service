@@ -1,0 +1,25 @@
+[Unit]
+Description=Port de la Bonaigua (C-28) status page (SCT incidents JSON)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/bonaigua-web
+ExecStart=/usr/bin/python3 /opt/bonaigua-web/serve.py
+Environment=PORT=8100
+Environment=BIND=0.0.0.0
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/opt/bonaigua-web
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
