@@ -881,7 +881,7 @@ def html_page(force=False):
  footer .foot-info{justify-self:end;grid-column:3}
  footer .foot-main{display:inline-flex;gap:10px 16px;align-items:center;justify-content:center;justify-self:center;grid-column:2}
  footer .disclaimer{grid-column:1/-1;text-align:center;font-size:.72rem;font-weight:600;color:var(--muted);margin:0;line-height:1.35}
- footer .disclaimer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+ footer .disclaimer a{color:inherit;background:transparent;border:0;border-radius:0;padding:0;font-weight:inherit;text-decoration:underline;text-underline-offset:2px}
  footer .disclaimer a:active{text-decoration:underline}
  footer a,footer button{color:var(--blue);font-weight:800;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:1rem;cursor:pointer}
  footer a:active{text-decoration:underline}
