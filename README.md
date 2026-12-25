@@ -2,7 +2,8 @@
 
 ![Estado del Port de la Bonaigua en móvil](docs/screenshot-mobile.jpg)
 
-Página pública: <https://hrodres.github.io/port-de-la-bonaigua/>
+Web en vivo: <https://bonaigua.hlab533.com/>  
+Este repo es la fuente del código; la web se sirve ejecutando `serve.py` (Docker en `docker-apps`).
 
 Una sola pantalla, sin scroll, para saber si se puede pasar ahora por el Port de la Bonaigua y cuál es el próximo cierre o apertura previsto, sea cual sea el motivo. Los textos son agnósticos: no están atados a una incidencia, unas obras ni unas fechas concretas; el detalle viene de las fuentes en vivo.
 
@@ -23,14 +24,6 @@ Una sola pantalla, sin scroll, para saber si se puede pasar ahora por el Port de
 - **Meteo:** Meteocat (XEMA), estación Z1 «Bonaigua (2.262 m)». Es una medición en la estación, no una previsión del tramo.
 - **Cámara:** foto de la webcam de Baqueira Beret «Bonaigua 2070» en la ruta `/camara.jpg` del servidor en vivo.
 - **Govern/Territori:** RSS de notas de prensa, solo expuesto en `/status.json`.
-
-## GitHub Pages: snapshot, no ejecución en vivo
-
-GitHub Pages solo sirve archivos estáticos: no ejecuta `serve.py`, y el JSON del SCT no envía cabecera CORS para leerlo directamente desde el navegador. Por eso la web pública de Pages es una **fotografía generada desde un servidor propio** que sí ejecuta `serve.py`:
-
-- `publish_pages_snapshot.py` descarga el HTML en vivo, elimina la cuenta atrás/auto-refresco, añade un marcador con la hora de consulta del cartelón y publica el resultado en la rama `gh-pages` solo si ha cambiado.
-- El timer incluido (`bonaigua-pages-publish.timer`) lo regenera cada 5 minutos.
-- Si ese servidor se apaga, Pages sigue mostrando la última foto con su hora de consulta; no inventa un estado nuevo.
 
 ## Requisitos
 
@@ -62,15 +55,6 @@ curl -s http://127.0.0.1:8100/healthz
 
 > Sin autenticación: pensado para LAN/WireGuard o detrás de un proxy con auth/TLS. No exponer a internet sin esa protección.
 
-## Publicar la snapshot en GitHub Pages
-
-```bash
-# En el servidor que ejecuta serve.py:
-BONAIGUA_URL=http://127.0.0.1:8100/?f=1 python3 publish_pages_snapshot.py
-```
-
-Con systemd-timer: instala `bonaigua-pages-publish.service` y `bonaigua-pages-publish.timer` ajustando rutas y credenciales git con permiso de push a la rama `gh-pages`. En GitHub, activa Pages desde la rama `gh-pages`, raíz `/` (sin build de Actions).
-
 ## Rutas del servidor
 
 | Ruta | Contenido |
@@ -92,9 +76,6 @@ Con systemd-timer: instala `bonaigua-pages-publish.service` y `bonaigua-pages-pu
 | `BONAIGUA_UPSTREAM` | JSON del SCT | URL de incidencias. |
 | `BONAIGUA_GOV_RSS` | RSS de Govern | Notas de prensa. |
 | `BONAIGUA_METEOCAT_URL` | Ficha XEMA Z1 | Meteo oficial. |
-| `BONAIGUA_URL` | `http://127.0.0.1:8100/?f=1` | Origen en vivo para el publisher de Pages. |
-| `BONAIGUA_REPO_URL` | Este repo | Remoto destino de `gh-pages`. |
-| `BONAIGUA_PAGES_WORK` | `/tmp/bonaigua-pages-work` | Clon de trabajo del publisher. |
 
 ## Comportamiento ante fallos
 
